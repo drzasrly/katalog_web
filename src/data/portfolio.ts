@@ -13,7 +13,11 @@ export interface PortfolioItem {
   id: string;
   title: string;
   subtitle: string;
-  badge: "Dummy Portfolio • Paket Rp6,5 Jt" | "Dummy Portfolio • Design Concept" | "Dummy Portfolio • Illustrative Mockup";
+  badge:
+    | "Independent Demo Project • Paket Rp6,5 Jt"
+    | "Dummy Portfolio • Paket Rp6,5 Jt"
+    | "Dummy Portfolio • Design Concept"
+    | "Dummy Portfolio • Illustrative Mockup";
   packageId: ServicePackage["id"];
   packagePriceLabel: string;
   categories: Exclude<PortfolioCategory, "Semua">[];
@@ -24,6 +28,7 @@ export interface PortfolioItem {
   ownerCanDo: string;
   relevantPackage: string;
   highlights: string[];
+  liveUrl?: string;
   disclaimer: string;
   accentColor: string;
   mockupTheme: "venue" | "bakery" | "retail" | "company" | "clinic" | "hospitality";
@@ -53,10 +58,10 @@ export const portfolioCategories: PortfolioCategory[] = [
 
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: "karsa-venue-hospitality",
-    title: "Karsa Venue & Hospitality Hub",
-    subtitle: "Website Operasional, Reservasi Online & Multi-Admin",
-    badge: "Dummy Portfolio • Paket Rp6,5 Jt",
+    id: "avenora-social-event-space",
+    title: "AVENORA Social & Event Space",
+    subtitle: "A Space for Every Meaningful Moment — Showcase Paket Rp6,5 Jt",
+    badge: "Independent Demo Project • Paket Rp6,5 Jt",
     packageId: "P06",
     packagePriceLabel: "Mulai Rp6.500.000",
     categories: [
@@ -65,45 +70,46 @@ export const portfolioItems: PortfolioItem[] = [
       "Website restoran & coffee shop",
     ],
     description:
-      "Contoh portofolio dummy profesional untuk paket Digital Management (mulai Rp6,5 juta). Menampilkan kombinasi website bisnis modern, katalog paket acara & menu, kalender ketersediaan ruang, pengajuan reservasi online, penyimpanan data pelanggan, serta halaman pengelola untuk beberapa admin.",
+      "Independent Demo Project oleh Ardhi Studio untuk Paket Digital Management (mulai Rp6,5 juta). Website publik terintegrasi yang dilengkapi katalog kuliner & ruang acara (Private Dining, Garden Terrace, Executive Meeting, Sky Lounge), kalender ketersediaan, pengajuan reservasi online, cek status reservasi, dan dashboard manajemen bisnis.",
     usedFor:
-      "Mengelola website publik sekaligus operasional reservasi ruangan/meja, jadwal ketersediaan, data pelanggan, dan laporan bulanan dasar.",
+      "Menampilkan katalog ruang & menu, mengecek ketersediaan jadwal, menerima pengajuan reservasi online beserta pelacakan status, serta mengelola operasional melalui dashboard bisnis.",
     suitableFor:
-      "Restoran besar, event space, social space, hotel, villa, ruang meeting, dan bisnis jasa dengan jadwal reservasi rutin.",
+      "Social & event space, restoran besar, venue acara, hotel, villa, ruang meeting, dan bisnis hospitality yang membutuhkan sistem reservasi terpusat.",
     customerCanDo:
-      "Melihat katalog menu & paket ruang, mengecek tanggal tersedia di kalender, serta mengirim pengajuan reservasi secara online.",
+      "Menjelajahi pilihan ruangan & menu, mengecek ketersediaan tanggal, mengajukan reservasi online, serta melacak status reservasi menggunakan nomor referensi.",
     ownerCanDo:
-      "Login bersama tim (hak akses multi-admin), memperbarui harga/menu sendiri, mengubah status reservasi, memantau data pelanggan, dan melihat laporan dasar.",
+      "Mengelola jadwal ruangan, memperbarui status reservasi (Pending hingga Confirmed), menyimpan data pelanggan, dan mengatur konten melalui halaman pengelola.",
     relevantPackage: "P06 — Digital Management (Mulai Rp6.500.000)",
     highlights: [
-      "Desain khusus profesional + katalog hingga 40 item dengan filter & pencarian",
-      "Sistem pengajuan reservasi online & kalender ketersediaan ruang/jadwal",
-      "Manajemen status & riwayat reservasi + notifikasi pesanan masuk",
-      "Penyimpanan data pelanggan terpusat (Database) & hak akses multi-admin",
-      "Laporan operasional dasar + perawatan teknis awal 3 bulan sesuai cakupan",
+      "Website publik terintegrasi dengan katalog ruang (Private Dining, Garden Terrace, Executive Meeting, Sky Lounge) & menu kuliner",
+      "Sistem pengajuan reservasi online, kalender ketersediaan, & halaman Cek Status Reservasi",
+      "Manajemen status & riwayat reservasi dengan kontrol konfirmasi oleh tim operasional",
+      "Penyimpanan data pelanggan terpusat & dashboard manajemen bisnis multi-admin",
+      "Perawatan teknis awal 3 bulan sesuai cakupan paket Digital Management",
     ],
+    liveUrl: "https://avenoraporto.vercel.app/",
     disclaimer:
-      "Portofolio dummy / konsep desain ilustratif untuk memperlihatkan cakupan paket Digital Management (mulai Rp6.500.000). Bukan proyek klien resmi; pembayaran online dan integrasi POS bersifat opsional.",
+      "Independent Demo Project — Ardhi Studio Showcase (Paket Digital Management, mulai Rp6.500.000). Seluruh data bisnis & pelanggan bersifat fiktif; bukan klien resmi dan bukan pemesanan nyata.",
     accentColor: "#0D9488",
     mockupTheme: "venue",
     desktopPreview: {
-      brand: "KARSA Venue & Dining",
-      nav: ["Ruang & Paket", "Menu", "Kalender", "Reservasi"],
-      headline: "Kelola ruang acara, menu pilihan, dan reservasi dalam satu sistem.",
+      brand: "AVENORA Social & Event Space",
+      nav: ["Ruang", "Kuliner", "Kalender", "Cek Status"],
+      headline: "A Space for Every Meaningful Moment.",
       cta: "Ajukan Reservasi",
       cards: [
-        { title: "Kalender Jadwal", meta: "Cek tanggal tersedia" },
-        { title: "Status Reservasi", meta: "Menunggu / Disetujui" },
-        { title: "Multi-Admin Panel", meta: "Data tamu & laporan" },
+        { title: "Private Dining", meta: "Ruang acara privat" },
+        { title: "Garden Terrace", meta: "Cek jadwal tersedia" },
+        { title: "Cek Status Booking", meta: "Kode referensi online" },
       ],
     },
     mobilePreview: {
-      title: "KARSA Booking",
+      title: "AVENORA Demo",
       subtitle: "Reservasi & Katalog",
       items: [
-        { label: "Grand Hall 80 pax", value: "Tersedia" },
-        { label: "VIP Dining 20 pax", value: "Tersedia" },
-        { label: "Status Booking", value: "Real-Time" },
+        { label: "Private Dining", value: "Tersedia" },
+        { label: "Sky Lounge", value: "Tersedia" },
+        { label: "Cek Status", value: "AVN-2026" },
       ],
     },
   },

@@ -5,7 +5,7 @@ const rawInstagram = (process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE ?? "@ardhi.pngodi
 const instagramConfirmed = process.env.NEXT_PUBLIC_INSTAGRAM_CONFIRMED === "true";
 
 const isWhatsAppConfigured = rawWhatsapp.length >= 10;
-const resolvedEmail = rawEmail.includes("@") ? rawEmail : "062023107725@mhs.itats.ac.id";
+const resolvedEmail = rawEmail.includes("@") ? rawEmail : "ardhi";
 const cleanInstagramHandle = rawInstagram.replace(/^@+/, "");
 
 export const siteConfig = {
@@ -33,7 +33,7 @@ export const siteConfig = {
     isInstagramConfirmed: instagramConfirmed,
     instagramDisplay: instagramConfirmed
       ? rawInstagram
-      : `${rawInstagram} (perlu dikonfirmasi)`,
+      : `${rawInstagram}`,
     instagramHref: cleanInstagramHandle
       ? `https://instagram.com/${cleanInstagramHandle}`
       : null,

@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Calculator,
   CheckCircle2,
+  ExternalLink,
   Eye,
   Info,
   Monitor,
@@ -70,10 +72,12 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
         <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-surface border border-line-light px-4 py-3 text-xs text-ink-muted flex items-start gap-2.5">
           <Info className="w-4 h-4 text-teal shrink-0 mt-0.5" />
           <p>
-            <strong className="text-ink">Transparansi Portofolio:</strong> Seluruh karya di
-            bawah merupakan <strong className="text-ink">Dummy Portfolio / Design Concept</strong>{" "}
-            sebagai referensi visual dan fungsional untuk setiap paket layanan Ardhi Studio,
-            bukan klaim proyek klien resmi.
+            <strong className="text-ink">Transparansi Portofolio:</strong>{" "}
+            <strong className="text-ink">AVENORA Social &amp; Event Space</strong> adalah{" "}
+            <strong className="text-ink">Independent Demo Project</strong> live untuk
+            menampilkan kemampuan Paket Digital Management (Rp6,5 Jt), sedangkan contoh
+            lainnya adalah <strong className="text-ink">Dummy Portfolio / Design Concept</strong>{" "}
+            ilustratif. Seluruh data bersifat fiktif, bukan proyek klien resmi.
           </p>
         </div>
 
@@ -241,22 +245,33 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                     {featuredProject.disclaimer}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 pt-1">
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    {featuredProject.liveUrl && (
+                      <a
+                        href={featuredProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal-500 transition-colors"
+                      >
+                        Buka Demo Live
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => onSimulatePackage(featuredProject.packageId)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal-500 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
                     >
                       <Calculator className="w-4 h-4" />
-                      Simulasikan Paket Rp6,5 Jt
+                      Simulasikan Rp6,5 Jt
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveItem(featuredProject)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm font-semibold text-slate-200 hover:bg-white/15 hover:text-white transition-colors"
                     >
                       <Eye className="w-4 h-4" />
-                      Detail Konsep
+                      Detail
                     </button>
                   </div>
                 </div>
@@ -472,6 +487,17 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
               </div>
 
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                {activeItem.liveUrl && (
+                  <a
+                    href={activeItem.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
+                  >
+                    Buka Demo Live
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -479,7 +505,12 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                     setActiveItem(null);
                     onSimulatePackage(pkgId);
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
+                  className={cn(
+                    "flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
+                    activeItem.liveUrl
+                      ? "bg-navy text-white hover:bg-teal"
+                      : "bg-teal text-white hover:bg-teal-700"
+                  )}
                 >
                   <Calculator className="w-4 h-4" />
                   Simulasikan Paket Ini
@@ -487,7 +518,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
-                  className="flex-1 inline-flex items-center justify-center rounded-xl border border-line-light px-4 py-3 text-sm font-semibold text-ink hover:bg-surface transition-colors"
+                  className="inline-flex items-center justify-center rounded-xl border border-line-light px-4 py-3 text-sm font-semibold text-ink hover:bg-surface transition-colors"
                 >
                   Tutup
                 </button>
