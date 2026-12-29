@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fbfaf7;
+    color: #142235;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  *:focus-visible {
+    outline: 3px solid #f07a53;
+    outline-offset: 3px;
+  }
+}
+
+/* Fluid Agency Typography */
+.text-hero-fluid {
+  font-size: clamp(2.35rem, 5.2vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.text-section-fluid {
+  font-size: clamp(2rem, 3.3vw, 3.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+/* Architectural Dark Grid */
+.bg-cinematic-grid {
+  background-color: #10283a;
+  background-image:
+    radial-gradient(ellipse at 78% 12%, rgba(94, 234, 212, 0.16), transparent 34%),
+    radial-gradient(ellipse at 10% 85%, rgba(240, 122, 83, 0.10), transparent 30%),
+    linear-gradient(145deg, #10283a 0%, #0a1b2b 68%, #112a3a 100%);
+}
+
+.bg-hero-orbit {
+  background-image:
+    radial-gradient(circle at 72% 38%, rgba(94, 234, 212, 0.10), transparent 27%),
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.06), transparent 28%);
+}
+
+.surface-editorial {
+  background: linear-gradient(180deg, #fbfaf7 0%, #f4f2ec 100%);
+}
+
+.section-rule {
+  border-top: 1px solid rgba(20, 34, 53, 0.08);
+}
+
+/* Subtle Light Editorial Grid */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(20, 34, 53, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+::selection {
+  background: #bff3e8;
+  color: #10283a;
+}
+
+@media (max-width: 640px) {
+  .text-hero-fluid {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+    line-height: 1.04;
+  }
+}
+
+/* Custom thin scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
