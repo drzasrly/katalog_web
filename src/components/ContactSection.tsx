@@ -71,8 +71,7 @@ type ConsultationFormValues = {
 };
 
 interface ContactSectionProps {
-  preselectedPackage: string;
-  prefillNote?: string;
+  consultation: { packageLabel: string; note: string } | null;
 }
 
 const initialValues: ConsultationFormValues = {
@@ -89,8 +88,7 @@ const initialValues: ConsultationFormValues = {
 };
 
 export function ContactSection({
-  preselectedPackage,
-  prefillNote,
+  consultation,
 }: ContactSectionProps) {
   const [values, setValues] = useState<ConsultationFormValues>(initialValues);
   const [showOptionalFields, setShowOptionalFields] = useState(false);
@@ -101,29 +99,31 @@ export function ContactSection({
   const [copied, setCopied] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
+  // Keep estimates separate from the visitor's own notes.
+  const [summary, setSummary] = useState("");
   useEffect(() => {
-    if (preselectedPackage) {
-      setValues((prev) => ({
-        ...prev,
-        packageMode: "known",
-        interestedPackage: preselectedPackage,
-      }));
-    }
-  }, [preselectedPackage]);
-
-  useEffect(() => {
-    if (prefillNote) {
-      setValues((prev) => ({
-        ...prev,
-        requirements: prefillNote,
-      }));
-    }
-  }, [prefillNote]);
+    if (!consultation) return;
+    setValues((prev) => ({
+      ...prev,
+      packageMode: "known",
+      interestedPackage: consultation.packageLabel,
+    }));
+    setSummary(consultation.note);
+    setFormattedMessage(null);
+    setCopied(false);
+    setErrors({});
+  }, [consultation]);
 
   const handleFieldChange = <K extends keyof ConsultationFormValues>(
     field: K,
     value: ConsultationFormValues[K]
   ) => {
+    if (values[field] === value) return;
+    if (field === "packageMode" || field === "interestedPackage") {
+      setSummary("");
+    }
+    setFormattedMessage(null);
+    setCopied(false);
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -132,7 +132,10 @@ export function ContactSection({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = consultationSchema.safeParse(values);
+    const parsed = consultationSchema.safeParse({
+      ...values,
+      requirements: [summary, values.requirements.trim()].filter(Boolean).join("\n\n"),
+    });
 
     if (!parsed.success) {
       const fieldErrors: Partial<Record<keyof ConsultationFormValues, string>> =
@@ -304,7 +307,7 @@ export function ContactSection({
                 <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
                   <Globe className="w-5 h-5 text-teal-mint shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-mono text-[11px] text-teal-200">Portofolio</p>
+                    <p className="font-mono text-[11px] text-teal-200">Portofolio dummy</p>
                     {siteConfig.contact.isPortfolioConfigured ? (
                       <a
                         href={siteConfig.contact.portfolioUrl}
@@ -312,7 +315,7 @@ export function ContactSection({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-sm text-teal-mint font-medium hover:underline mt-0.5"
                       >
-                        {siteConfig.contact.portfolioDisplay}
+                        Buka demo website
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     ) : (
@@ -498,12 +501,33 @@ export function ContactSection({
                 )}
               </div>
 
+              {summary && (
+                <div className="rounded-xl border border-teal/30 bg-teal-50 p-4 text-sm text-ink">
+                  <details>
+                    <summary className="cursor-pointer font-semibold">
+                      Ringkasan untuk WhatsApp · {values.interestedPackage}
+                    </summary>
+                    <p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{summary}</p>
+                  </details>
+                  <button
+                    type="button"
+                    className="mt-2 text-teal-700 underline"
+                    onClick={() => {
+                      setSummary("");
+                      setFormattedMessage(null);
+                      setCopied(false);
+                    }}
+                  >
+                    Hapus ringkasan
+                  </button>
+                </div>
+              )}
               <div>
                 <label
                   htmlFor="c-req"
                   className="block text-xs font-bold text-ink mb-1.5"
                 >
-                  Kebutuhan Website *
+                  {summary ? "Catatan tambahan (opsional)" : "Kebutuhan Website *"}
                 </label>
                 <textarea
                   id="c-req"

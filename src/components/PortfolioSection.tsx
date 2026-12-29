@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   ExternalLink,
   Eye,
-  Info,
   Monitor,
   Smartphone,
   Sparkles,
@@ -37,6 +36,17 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
     useState<PortfolioCategory>("Semua");
   const [activeItem, setActiveItem] = useState<PortfolioItem | null>(null);
 
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!activeItem) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveItem(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [activeItem]);
+
   const featuredProject = portfolioItems[0];
   const filteredItems =
     selectedCategory === "Semua"
@@ -56,38 +66,35 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
   return (
     <section
       id="portofolio"
-      className="py-20 sm:py-28 lg:py-32 bg-white border-t border-line-light"
+      className="py-12 sm:py-20 bg-white border-t border-line-light"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <MotionFade>
           <SectionHeading
-            eyebrow="Contoh Website Berdasarkan Jenis Bisnis"
-            title="Lihat Contoh Tampilan Website untuk Setiap Paket"
-            description="Seluruh contoh di bawah adalah portofolio dummy profesional yang dirancang untuk menggambarkan fitur, alur pelanggan, dan hasil akhir sesuai tingkatan paket."
+            eyebrow="Portofolio dummy"
+            title="Seperti apa website untuk usaha Anda?"
+            description="Keenam contoh ini memakai bisnis dan data fiktif. Coba demo AVENORA atau lihat lima konsep desain untuk membandingkan fitur dan harga."
             align="center"
           />
         </MotionFade>
 
-        {/* Transparency Banner */}
-        <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-surface border border-line-light px-4 py-3 text-xs text-ink-muted flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-teal shrink-0 mt-0.5" />
-          <p>
-            <strong className="text-ink">Transparansi Portofolio:</strong>{" "}
-            <strong className="text-ink">AVENORA Social &amp; Event Space</strong> adalah{" "}
-            <strong className="text-ink">Independent Demo Project</strong> live untuk
-            menampilkan kemampuan Paket Digital Management (Rp6,5 Jt), sedangkan contoh
-            lainnya adalah <strong className="text-ink">Dummy Portfolio / Design Concept</strong>{" "}
-            ilustratif. Seluruh data bersifat fiktif, bukan proyek klien resmi.
-          </p>
-        </div>
-
-        {/* Business-Type Category Filter */}
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
+        <select
+          aria-label="Filter contoh berdasarkan jenis usaha"
+          value={selectedCategory}
+          onChange={(event) => setSelectedCategory(event.target.value as PortfolioCategory)}
+          className="mt-6 w-full rounded-xl border border-line-light bg-surface p-3 text-ink sm:hidden"
+        >
+          {portfolioCategories.map((cat) => (
+            <option key={cat} value={cat}>{cat === "Semua" ? "Semua jenis usaha" : cat}</option>
+          ))}
+        </select>
+        <div className="mt-8 hidden sm:flex flex-wrap justify-center gap-2">
           {portfolioCategories.map((cat) => {
             const active = selectedCategory === cat;
             return (
               <button
                 key={cat}
+                aria-pressed={active}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
@@ -115,7 +122,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
 
         {/* Featured Dummy Portfolio: Paket Rp6,5 Jt (P06 — Digital Management) */}
         {showFeatured && (
-          <MotionFade delay={0.08} className="mt-12">
+          <MotionFade delay={0.08} className="mt-6 sm:mt-10">
             <article className="group rounded-3xl bg-navy text-white border border-navy-700 overflow-hidden shadow-card">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                 {/* Visual Stage */}
@@ -139,7 +146,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                         <span className="font-heading font-bold text-xs text-navy">
                           {featuredProject.desktopPreview.brand}
                         </span>
-                        <div className="flex gap-3 text-[10px] text-ink-muted">
+                        <div className="hidden sm:flex gap-3 text-[10px] text-ink-muted">
                           {featuredProject.desktopPreview.nav.map((n) => (
                             <span key={n}>{n}</span>
                           ))}
@@ -208,7 +215,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-teal-mint">
-                        Featured Dummy Showcase
+                        Contoh reservasi
                       </span>
                       <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                         {featuredProject.packagePriceLabel}
@@ -222,24 +229,10 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                     </p>
                   </div>
 
-                  <dl className="space-y-2.5 text-xs sm:text-sm text-slate-300">
-                    <div>
-                      <dt className="font-bold text-white">Digunakan untuk:</dt>
-                      <dd>{featuredProject.usedFor}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-bold text-white">Cocok untuk:</dt>
-                      <dd>{featuredProject.suitableFor}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-bold text-white">Yang bisa dilakukan pelanggan:</dt>
-                      <dd>{featuredProject.customerCanDo}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-bold text-white">Yang bisa dilakukan pemilik:</dt>
-                      <dd>{featuredProject.ownerCanDo}</dd>
-                    </div>
-                  </dl>
+                  <p className="text-sm leading-relaxed text-slate-200">
+                    Pelanggan bisa melihat ruangan, mengecek jadwal, dan mengajukan
+                    reservasi. Pemilik usaha mengelola permintaan dari satu dasbor.
+                  </p>
 
                   <p className="text-[11px] text-slate-400 border-t border-white/10 pt-3">
                     {featuredProject.disclaimer}
@@ -253,7 +246,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal-500 transition-colors"
                       >
-                        Buka Demo Live
+                        Coba Demo
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
                     )}
@@ -281,7 +274,19 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
         )}
 
         {/* Project Grid */}
-        {gridItems.length > 0 && (
+        {selectedCategory === "Semua" && (
+          <div className="mt-6 text-center">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+              className="rounded-xl border border-line-light px-5 py-3 text-sm font-semibold text-ink hover:border-teal hover:text-teal-700"
+            >
+              {expanded ? "Tutup konsep desain" : "Lihat 5 konsep desain lainnya"}
+            </button>
+          </div>
+        )}
+        {(expanded || selectedCategory !== "Semua") && gridItems.length > 0 && (
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {gridItems.map((item) => (
               <motion.article
@@ -412,7 +417,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/65 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-navy/65 backdrop-blur-sm p-4"
             onClick={() => setActiveItem(null)}
           >
             <motion.div
@@ -441,6 +446,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                 <button
                   type="button"
                   onClick={() => setActiveItem(null)}
+                  autoFocus
                   aria-label="Tutup detail portofolio"
                   className="rounded-xl p-2 text-ink-muted hover:bg-surface hover:text-ink"
                 >
@@ -494,7 +500,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-3 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
                   >
-                    Buka Demo Live
+                    Coba Demo
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 )}

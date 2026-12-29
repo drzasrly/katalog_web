@@ -33,10 +33,24 @@ import { ProcessSection } from "./ProcessSection";
 import { RecommendationWizard } from "./RecommendationWizard";
 import { TermsSection } from "./TermsSection";
 
+function MoreInfo({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="catalog-details border-b border-line-light bg-white">
+      <summary className="mx-auto flex max-w-[1360px] cursor-pointer items-center justify-between gap-4 px-5 py-5 font-semibold text-ink hover:text-teal-700 sm:px-8">
+        {title}
+        <span aria-hidden="true" className="text-2xl font-normal text-teal">+</span>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const panel = el.closest("details");
+    if (panel) panel.open = true;
+    el.scrollIntoView({ block: "start" });
   }
 }
 
@@ -50,8 +64,10 @@ export function CatalogExperience() {
   const [calcInput, setCalcInput] = useState<CalculatorInput>(
     defaultCalculatorInput
   );
-  const [preselectedPackage, setPreselectedPackage] = useState<string>("");
-  const [prefillNote, setPrefillNote] = useState<string>("");
+  const [consultation, setConsultation] = useState<{
+    packageLabel: string;
+    note: string;
+  } | null>(null);
 
   const handleSelectPackageForCalculator = (
     pkgId: ServicePackage["id"],
@@ -72,8 +88,7 @@ export function CatalogExperience() {
   };
 
   const handleConsultPackage = (packageLabel: string, note = "") => {
-    setPreselectedPackage(packageLabel);
-    if (note) setPrefillNote(note);
+    setConsultation({ packageLabel, note });
     scrollToSection("kontak");
   };
 
@@ -123,17 +138,11 @@ export function CatalogExperience() {
         <Navbar onConsultClick={() => scrollToSection("kontak")} />
 
         <main id="main-content" className="flex-1">
-          {/* 1. Customer-First Hero */}
           <HeroSection />
-
-          {/* 2. Interactive Website Recommendation Wizard ("Bantu Saya Memilih Paket") */}
-          <RecommendationWizard
-            onViewPackageDetail={handleViewPackageFromWizard}
-            onApplyToCalculator={handleSelectPackageForCalculator}
-            onConsultRecommendation={handleConsultPackage}
+          <PortfolioSection
+            onSimulatePackage={(id) => handleSelectPackageForCalculator(id)}
           />
 
-          {/* Show packages while the visitor is still in the decision flow. */}
           <PackagesSection
             activeCategory={activePackageCategory}
             onCategoryChange={setActivePackageCategory}
@@ -142,19 +151,15 @@ export function CatalogExperience() {
             onComparePackage={handleComparePackage}
           />
 
-          {/* Keep comparison immediately beside package choices. */}
-          <ComparisonMatrix highlightedPackageId={highlightedComparePkg} />
-
-          {/* Show examples before technical education and add-ons. */}
-          <PortfolioSection
-            onSimulatePackage={(id) => handleSelectPackageForCalculator(id)}
+          <MoreInfo title="Bandingkan fitur keenam paket">
+            <ComparisonMatrix highlightedPackageId={highlightedComparePkg} />
+          </MoreInfo>
+          <RecommendationWizard
+            onViewPackageDetail={handleViewPackageFromWizard}
+            onApplyToCalculator={handleSelectPackageForCalculator}
+            onConsultRecommendation={handleConsultPackage}
           />
 
-          <AboutSection />
-          <IndustriesSection />
-          <BeginnerGuideSection />
-
-          {/* Continue to cost estimation after package and example context. */}
           <PricingCalculator
             input={calcInput}
             onChange={setCalcInput}
@@ -162,37 +167,36 @@ export function CatalogExperience() {
             onConsultEstimate={handleConsultPackage}
           />
 
-          {/* Optional extensions stay after the base estimate. */}
-          <AddonsSection
-            selectedAddonIds={calcInput.selectedAddonIds}
-            onToggleAddonInCalculator={handleToggleAddonInCalculator}
-          />
-          <CustomDevSection
-            onRequestQuotation={() =>
-              handleConsultPackage("Custom Development / Quotation Khusus")
-            }
-          />
-
-          {/* Maintenance Plans */}
-          <MaintenanceSection
-            selectedPlanId={calcInput.maintenancePlanId}
-            onSelectPlan={handleSelectMaintenancePlan}
-          />
-
-          {/* Ordering Flow & Preparation Checklist */}
+          <MoreInfo title="Fitur tambahan dan pengembangan khusus">
+            <AddonsSection
+              selectedAddonIds={calcInput.selectedAddonIds}
+              onToggleAddonInCalculator={handleToggleAddonInCalculator}
+            />
+            <CustomDevSection
+              onRequestQuotation={() =>
+                handleConsultPackage("Custom Development / Quotation Khusus")
+              }
+            />
+          </MoreInfo>
+          <MoreInfo title="Biaya perawatan website">
+            <MaintenanceSection
+              selectedPlanId={calcInput.maintenancePlanId}
+              onSelectPlan={handleSelectMaintenancePlan}
+            />
+          </MoreInfo>
           <ProcessSection />
-
-          {/* Cooperation Terms */}
-          <TermsSection />
-
-          {/* Customer-Oriented FAQ */}
+          <MoreInfo title="Ketentuan kerja sama">
+            <TermsSection />
+          </MoreInfo>
+          <MoreInfo title="Panduan website untuk pemula">
+            <BeginnerGuideSection />
+          </MoreInfo>
+          <MoreInfo title="Tentang Ardhi Studio dan jenis usaha yang kami bantu">
+            <AboutSection />
+            <IndustriesSection />
+          </MoreInfo>
           <FaqSection />
-
-          {/* Consultation Form */}
-          <ContactSection
-            preselectedPackage={preselectedPackage}
-            prefillNote={prefillNote}
-          />
+          <ContactSection consultation={consultation} />
         </main>
 
         <Footer />

@@ -10,9 +10,8 @@ import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import {
   ArrowRight,
   CalendarCheck2,
-  Check,
   CheckCircle2,
-  Compass,
+  Monitor,
   LayoutDashboard,
   MessageCircle,
   ShoppingBag,
@@ -20,12 +19,6 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { MOTION_DURATION, PREMIUM_EASE } from "@/lib/motion";
-
-const heroHighlights = [
-  "Harga dan cakupan paket dijelaskan sejak awal",
-  "Nyaman dilihat dari ponsel pelanggan",
-  "Dibantu dari konsultasi sampai serah terima",
-];
 
 export function HeroSection() {
   const prefersReducedMotion = useSafeReducedMotion();
@@ -42,7 +35,7 @@ export function HeroSection() {
     <section
       id="beranda"
       ref={heroRef}
-      className="relative overflow-hidden bg-cinematic-grid bg-hero-orbit text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-24"
+      className="relative overflow-hidden bg-cinematic-grid bg-hero-orbit text-white pt-24 pb-10 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-24"
     >
       {/* Ambient Soft Teal Lighting */}
       <div
@@ -62,7 +55,7 @@ export function HeroSection() {
             >
               <span className="h-2 w-2 rounded-full bg-teal-mint" />
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-teal-mint">
-                Ardhi Studio • Solusi Website Bisnis
+                Jasa website
               </span>
               <span className="text-slate-500">•</span>
               <span className="font-mono text-[11px] text-white font-semibold">
@@ -72,41 +65,29 @@ export function HeroSection() {
 
             {/* Clear Plain-Language Headline */}
             <h1 className="text-hero-fluid max-w-2xl font-extrabold text-white">
-              Website bisnis yang rapi,{" "}
-              <span className="bg-gradient-to-r from-teal-mint via-[#b8f4e8] to-[#f7c5a8] bg-clip-text text-transparent">
-                tanpa harus paham teknologi.
+              Website untuk bisnis Anda,{" "}
+              <span className="text-teal-mint">
+                siap terima pesanan.
               </span>
             </h1>
 
             {/* Subheadline */}
             <p className="mt-5 max-w-xl text-base sm:text-lg text-slate-200 leading-relaxed">
-              Dari profil usaha dan katalog produk hingga reservasi online. Kami bantu
-              memilih bentuk website yang sesuai dengan kebutuhan dan tahap bisnis Anda.
+              Tampilkan produk, terima pesanan lewat WhatsApp, atau kelola
+              reservasi online. Kami bantu dari pemilihan paket hingga website siap digunakan.
             </p>
-
-            {/* 5 Immediate Customer Benefits */}
-            <ul className="mt-7 grid grid-cols-1 gap-3 text-sm text-slate-100">
-              {heroHighlights.map((point) => (
-                <li key={point} className="flex items-start gap-2">
-                  <span className="mt-0.5 h-5 w-5 rounded-full bg-teal-mint/15 text-teal-mint flex items-center justify-center shrink-0">
-                    <Check className="w-3 h-3 stroke-[3]" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
 
             {/* Customer-First CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
               <motion.a
-                href="#pilih-paket"
+                href="#portofolio"
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: MOTION_DURATION.micro }}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-teal px-6 py-4 text-sm font-bold text-white shadow-glow hover:bg-teal-500 transition-colors"
               >
-                <Compass className="w-4 h-4" />
-                Bantu Saya Memilih Paket
+                <Monitor className="w-4 h-4" />
+                Lihat Contoh Website
               </motion.a>
 
               <motion.a
@@ -116,16 +97,16 @@ export function HeroSection() {
                 transition={{ duration: MOTION_DURATION.micro }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.08] border border-white/15 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
               >
-                Lihat Harga Website
+                Harga & Paket
                 <ArrowRight className="w-4 h-4" />
               </motion.a>
 
               <a
-                href="#kontak"
+                href="#pilih-paket"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3.5 text-sm font-semibold text-teal-mint hover:text-white transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                Konsultasi Gratis
+                Bantu Saya Memilih
               </a>
             </div>
           </div>
@@ -245,13 +226,13 @@ export function HeroSection() {
         </div>
 
         {/* Service-Characteristic Trust Bar */}
-        <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="mt-10 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {siteConfig.trustIndicators.map((item) => (
             <div key={item.title} className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-teal-mint shrink-0 mt-1" />
               <div>
                 <p className="text-sm font-semibold text-white">{item.title}</p>
-                <p className="mt-0.5 text-xs text-slate-400 leading-relaxed">
+                <p className="hidden sm:block mt-0.5 text-xs text-slate-300 leading-relaxed">
                   {item.description}
                 </p>
               </div>

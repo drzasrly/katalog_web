@@ -40,7 +40,7 @@ export function Navbar({ onConsultClick }: NavbarProps) {
           setActiveSection(`#${visible[0].target.id}`);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -63,7 +63,7 @@ export function Navbar({ onConsultClick }: NavbarProps) {
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-white/92 backdrop-blur-md border-b border-line-light/90 shadow-soft"
+          ? "bg-white/95 backdrop-blur-md border-b border-line-light/90 shadow-soft"
           : "bg-navy-midnight/35 backdrop-blur-[2px] border-b border-white/[0.06]"
       )}
     >

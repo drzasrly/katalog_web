@@ -13,7 +13,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi cepat mobile"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-line-light shadow-[0_-6px_24px_rgba(8,19,33,0.08)]"
+      className="pb-[env(safe-area-inset-bottom)] md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-line-light shadow-[0_-6px_24px_rgba(8,19,33,0.08)]"
     >
       <div className="grid grid-cols-4 h-16 px-1">
         {bottomItems.map((item) => {
