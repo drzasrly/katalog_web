@@ -111,3 +111,33 @@
     scroll-behavior: auto;
   }
 }
+
+.catalog-details[open] > summary > span {
+  transform: rotate(45deg);
+}
+
+.catalog-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-details > section {
+  padding-block: 2rem;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  main > section:not(#beranda) {
+    padding-block: 3rem;
+  }
+
+  main :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+    font-size: 1rem;
+  }
+
+  body footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
