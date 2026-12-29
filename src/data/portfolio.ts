@@ -13,11 +13,7 @@ export interface PortfolioItem {
   id: string;
   title: string;
   subtitle: string;
-  badge:
-    | "Independent Demo Project • Paket Rp6,5 Jt"
-    | "Dummy Portfolio • Paket Rp6,5 Jt"
-    | "Dummy Portfolio • Design Concept"
-    | "Dummy Portfolio • Illustrative Mockup";
+  badge: "Demo interaktif" | "Konsep desain";
   packageId: ServicePackage["id"];
   packagePriceLabel: string;
   categories: Exclude<PortfolioCategory, "Semua">[];
@@ -61,7 +57,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "avenora-social-event-space",
     title: "AVENORA Social & Event Space",
     subtitle: "A Space for Every Meaningful Moment — Showcase Paket Rp6,5 Jt",
-    badge: "Independent Demo Project • Paket Rp6,5 Jt",
+    badge: "Demo interaktif",
     packageId: "P06",
     packagePriceLabel: "Mulai Rp6.500.000",
     categories: [
@@ -70,7 +66,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Website restoran & coffee shop",
     ],
     description:
-      "Independent Demo Project oleh Ardhi Studio untuk Paket Digital Management (mulai Rp6,5 juta). Website publik terintegrasi yang dilengkapi katalog kuliner & ruang acara (Private Dining, Garden Terrace, Executive Meeting, Sky Lounge), kalender ketersediaan, pengajuan reservasi online, cek status reservasi, dan dashboard manajemen bisnis.",
+      "Proyek demo oleh Ardhi Studio untuk Paket Digital Management (mulai Rp6,5 juta). Website publik terintegrasi yang dilengkapi katalog kuliner & ruang acara (Private Dining, Garden Terrace, Executive Meeting, Sky Lounge), kalender ketersediaan, pengajuan reservasi online, cek status reservasi, dan dashboard manajemen bisnis.",
     usedFor:
       "Menampilkan katalog ruang & menu, mengecek ketersediaan jadwal, menerima pengajuan reservasi online beserta pelacakan status, serta mengelola operasional melalui dashboard bisnis.",
     suitableFor:
@@ -117,7 +113,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "kopi-sore-fb",
     title: "Kopi Sore Roastery",
     subtitle: "Menu Coffee Shop & Pesan via WhatsApp",
-    badge: "Dummy Portfolio • Design Concept",
+    badge: "Konsep desain",
     packageId: "P02",
     packagePriceLabel: "Rp650.000",
     categories: ["Website restoran & coffee shop"],
@@ -165,7 +161,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "rumah-kayu-retail",
     title: "Rumah Kayu Living",
     subtitle: "Katalog Produk Retail, Galeri & FAQ",
-    badge: "Dummy Portfolio • Illustrative Mockup",
+    badge: "Konsep desain",
     packageId: "P03",
     packagePriceLabel: "Rp950.000",
     categories: ["Website toko & katalog produk"],
@@ -214,7 +210,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "nusantara-konsultan",
     title: "Nusantara Advisory Group",
     subtitle: "Profil Perusahaan & Layanan Profesional",
-    badge: "Dummy Portfolio • Design Concept",
+    badge: "Konsep desain",
     packageId: "P04",
     packagePriceLabel: "Mulai Rp1.750.000",
     categories: ["Website profil perusahaan", "Website jasa profesional"],
@@ -263,7 +259,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "lumina-clinic-cms",
     title: "Lumina Aesthetic Clinic",
     subtitle: "Website Klinik & Halaman Pengelola Mandiri",
-    badge: "Dummy Portfolio • Design Concept",
+    badge: "Konsep desain",
     packageId: "P05",
     packagePriceLabel: "Mulai Rp3.500.000",
     categories: ["Website jasa profesional", "Website dengan halaman pengelola"],
@@ -312,7 +308,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "sagara-private-villa",
     title: "Sagara Private Villa & Resort",
     subtitle: "Website Reservasi Villa & Kalender Ketersediaan",
-    badge: "Dummy Portfolio • Paket Rp6,5 Jt",
+    badge: "Konsep desain",
     packageId: "P06",
     packagePriceLabel: "Mulai Rp6.500.000",
     categories: ["Website reservasi", "Website profil perusahaan"],

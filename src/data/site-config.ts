@@ -1,11 +1,24 @@
-const rawWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+const DEFAULT_WHATSAPP_NUMBER = "6289512849403";
+const DEFAULT_PORTFOLIO_URL = "https://avenoraporto.vercel.app/";
+
+function normalizeWhatsappNumber(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  if (digits.startsWith("0")) {
+    return `62${digits.slice(1)}`;
+  }
+  return digits;
+}
+
+const rawWhatsapp = normalizeWhatsappNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "");
+const resolvedWhatsapp = rawWhatsapp.length >= 10 ? rawWhatsapp : DEFAULT_WHATSAPP_NUMBER;
 const rawEmail = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim();
 const rawPortfolio = (process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? "").trim();
+const resolvedPortfolio = rawPortfolio.startsWith("http") ? rawPortfolio : DEFAULT_PORTFOLIO_URL;
 const rawInstagram = (process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE ?? "@ardhi.pngoding").trim();
 const instagramConfirmed = process.env.NEXT_PUBLIC_INSTAGRAM_CONFIRMED === "true";
 
-const isWhatsAppConfigured = rawWhatsapp.length >= 10;
-const resolvedEmail = rawEmail.includes("@") ? rawEmail : "ardhi";
+const isWhatsAppConfigured = resolvedWhatsapp.length >= 10;
+const resolvedEmail = rawEmail.includes("@") ? rawEmail : "ardhistudio1@gmail.com";
 const cleanInstagramHandle = rawInstagram.replace(/^@+/, "");
 
 export const siteConfig = {
@@ -16,19 +29,17 @@ export const siteConfig = {
   description:
     "Ardhi Studio membantu UMKM, restoran, coffee shop, retail, jasa profesional, event space, dan perusahaan memiliki website profesional tanpa perlu paham teknologi.",
   contact: {
-    whatsappNumber: rawWhatsapp,
+    whatsappNumber: resolvedWhatsapp,
     isWhatsAppConfigured,
-    whatsappDisplay: isWhatsAppConfigured ? `+${rawWhatsapp}` : "089",
-    whatsappHref: isWhatsAppConfigured ? `https://wa.me/${rawWhatsapp}` : null,
-    email: rawEmail,
-    isEmailConfigured: rawEmail.includes("@"),
+    whatsappDisplay: `+${resolvedWhatsapp}`,
+    whatsappHref: isWhatsAppConfigured ? `https://wa.me/${resolvedWhatsapp}` : null,
+    email: resolvedEmail,
+    isEmailConfigured: resolvedEmail.includes("@"),
     emailDisplay: resolvedEmail,
     emailHref: `mailto:${resolvedEmail}`,
-    portfolioUrl: rawPortfolio,
-    isPortfolioConfigured: rawPortfolio.startsWith("http"),
-    portfolioDisplay: rawPortfolio.startsWith("http")
-      ? rawPortfolio
-      : "[Tautan resmi — belum dikonfirmasi]",
+    portfolioUrl: resolvedPortfolio,
+    isPortfolioConfigured: resolvedPortfolio.startsWith("http"),
+    portfolioDisplay: resolvedPortfolio,
     instagramHandle: rawInstagram,
     isInstagramConfirmed: instagramConfirmed,
     instagramDisplay: instagramConfirmed
@@ -40,9 +51,9 @@ export const siteConfig = {
   },
   navItems: [
     { label: "Beranda", href: "#beranda" },
-    { label: "Pilihan Website", href: "#pilih-paket" },
-    { label: "Harga & Paket", href: "#paket" },
     { label: "Contoh Website", href: "#portofolio" },
+    { label: "Harga & Paket", href: "#paket" },
+    { label: "Pilihan Website", href: "#pilih-paket" },
     { label: "Hitung Biaya", href: "#kalkulator" },
     { label: "Cara Pemesanan", href: "#cara-pemesanan" },
     { label: "FAQ", href: "#faq" },
