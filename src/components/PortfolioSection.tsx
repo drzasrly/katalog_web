@@ -71,7 +71,7 @@ export function PortfolioSection({ onSimulatePackage }: PortfolioSectionProps) {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <MotionFade>
           <SectionHeading
-            eyebrow="Portofolio dummy"
+            eyebrow="Contoh Website & Demo Interaktif"
             title="Seperti apa website untuk usaha Anda?"
             description="Keenam contoh ini memakai bisnis dan data fiktif. Coba demo AVENORA atau lihat lima konsep desain untuk membandingkan fitur dan harga."
             align="center"

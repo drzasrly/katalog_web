@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import type { PackageCategory } from "@/data/packages";
 import { X } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 
 type LegalModalType = "privacy" | "terms" | null;
 
-export function Footer() {
+export function Footer({ onSelectCategory }: { onSelectCategory: (category: PackageCategory) => void }) {
   const [legalModal, setLegalModal] = useState<LegalModalType>(null);
   const currentYear = new Date().getFullYear();
 
@@ -61,12 +62,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#paket" className="hover:text-white transition-colors">
+                <a href="#paket" onClick={() => onSelectCategory("standar")} className="hover:text-white transition-colors">
                   Website Standar (P01 – P03)
                 </a>
               </li>
               <li>
-                <a href="#paket" className="hover:text-white transition-colors">
+                <a href="#paket" onClick={() => onSelectCategory("custom")} className="hover:text-white transition-colors">
                   Website Custom & CMS (P04 – P06)
                 </a>
               </li>
@@ -218,7 +219,7 @@ export function Footer() {
                   hosting, serta penyerahan source code mengikuti ketentuan pada quotation.
                 </p>
                 <p>
-                  Contoh desain dan portofolio dummy ditampilkan sebagai ilustrasi
+                  Contoh desain dan demo interaktif ditampilkan sebagai ilustrasi
                   kemampuan teknis dan gambaran paket, bukan klaim proyek klien resmi,
                   jaminan hasil penjualan, uptime 100%, maupun peringkat mesin pencari.
                 </p>

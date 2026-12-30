@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+// Keep the running dev server's manifests separate from the static build.
+const isDev = process.env.NODE_ENV === "development";
 const nextConfig: NextConfig = {
-  // Static-first architecture for public catalog (compatible with Cloudflare Pages, Vercel, Netlify).
-  // When enabling server-side Admin Dashboard + Supabase Auth later, switch output to undefined (SSR).
-  output: "export",
+  distDir: isDev ? ".next-dev" : ".next",
+  output: isDev ? undefined : "export",
   images: {
     unoptimized: true,
   },

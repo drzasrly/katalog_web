@@ -307,7 +307,7 @@ export function ContactSection({
                 <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
                   <Globe className="w-5 h-5 text-teal-mint shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-mono text-[11px] text-teal-200">Portofolio dummy</p>
+                    <p className="font-mono text-[11px] text-teal-200">Contoh Website & Demo Interaktif</p>
                     {siteConfig.contact.isPortfolioConfigured ? (
                       <a
                         href={siteConfig.contact.portfolioUrl}

@@ -16,6 +16,9 @@ export function FaqSection() {
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string>(faqItems[0].id);
 
+  const [showAll, setShowAll] = useState(false);
+  const previewCount = 5;
+  const canCollapse = activeCategory === "Semua" && !query.trim() && faqItems.length > previewCount;
   const filteredFaqs = faqItems.filter((item) => {
     const matchesCategory =
       activeCategory === "Semua" || item.category === activeCategory;
@@ -107,7 +110,7 @@ export function FaqSection() {
           </div>
         ) : (
           <div className="mt-8 space-y-3">
-            {filteredFaqs.map((item) => {
+            {(canCollapse && !showAll ? filteredFaqs.slice(0, previewCount) : filteredFaqs).map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
@@ -168,6 +171,12 @@ export function FaqSection() {
               );
             })}
           </div>
+        )}
+        {canCollapse && (
+          <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}
+            className="mx-auto mt-6 block rounded-xl border border-teal px-5 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-50">
+            {showAll ? "Tampilkan lebih sedikit" : `Lihat ${faqItems.length - previewCount} pertanyaan lainnya`}
+          </button>
         )}
       </div>
     </section>

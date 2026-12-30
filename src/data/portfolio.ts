@@ -118,7 +118,7 @@ export const portfolioItems: PortfolioItem[] = [
     packagePriceLabel: "Rp650.000",
     categories: ["Website restoran & coffee shop"],
     description:
-      "Contoh dummy website coffee shop & bakery agar pelanggan bisa langsung melihat daftar minuman, harga, lokasi cabang, dan memesan lewat WhatsApp tanpa bolak-balik bertanya.",
+      "Contoh website coffee shop & bakery agar pelanggan bisa langsung melihat daftar minuman, harga, lokasi cabang, dan memesan lewat WhatsApp tanpa bolak-balik bertanya.",
     usedFor:
       "Menampilkan menu harian, jam buka, lokasi Google Maps, dan paket catering kopi.",
     suitableFor: "Coffee shop, warung makan, toko kue, dan usaha kuliner UMKM.",
@@ -133,7 +133,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Tombol WhatsApp langsung untuk pemesanan atau catering",
     ],
     disclaimer:
-      "Portofolio dummy ilustratif untuk menggambarkan website paket Katalog Produk (Rp650.000).",
+      "Konsep desain dengan data fiktif untuk paket Katalog Produk (Rp650.000).",
     accentColor: "#0F766E",
     mockupTheme: "bakery",
     desktopPreview: {
@@ -166,7 +166,7 @@ export const portfolioItems: PortfolioItem[] = [
     packagePriceLabel: "Rp950.000",
     categories: ["Website toko & katalog produk"],
     description:
-      "Contoh dummy katalog online untuk toko perlengkapan rumah atau brand retail lengkap dengan 20 produk, galeri foto, cara pemesanan, dan pertanyaan umum pelanggan.",
+      "Contoh katalog online untuk toko perlengkapan rumah atau brand retail lengkap dengan 20 produk, galeri foto, cara pemesanan, dan pertanyaan umum pelanggan.",
     usedFor:
       "Etalase produk digital lengkap agar pembeli bisa menelusuri pilihan barang, harga, dan cara pesan kapan saja.",
     suitableFor:
@@ -182,7 +182,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Optimasi dasar agar lebih mudah ditemukan di Google",
     ],
     disclaimer:
-      "Portofolio dummy ilustratif untuk menggambarkan website paket Usaha Lengkap (Rp950.000).",
+      "Konsep desain dengan data fiktif untuk paket Usaha Lengkap (Rp950.000).",
     accentColor: "#14283F",
     mockupTheme: "retail",
     desktopPreview: {
@@ -215,7 +215,7 @@ export const portfolioItems: PortfolioItem[] = [
     packagePriceLabel: "Mulai Rp1.750.000",
     categories: ["Website profil perusahaan", "Website jasa profesional"],
     description:
-      "Contoh dummy website profil resmi untuk firma konsultan, kontraktor, atau perusahaan B2B dengan desain khusus yang menonjolkan kredibilitas dan daftar layanan terstruktur.",
+      "Contoh website profil resmi untuk firma konsultan, kontraktor, atau perusahaan B2B dengan desain khusus yang menonjolkan kredibilitas dan daftar layanan terstruktur.",
     usedFor:
       "Memperkenalkan profil perusahaan, bidang layanan, keunggulan tim, galeri proyek, dan tautan konsultasi.",
     suitableFor:
@@ -231,7 +231,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Integrasi WhatsApp, Google Maps, SEO dasar, & setup domain pribadi",
     ],
     disclaimer:
-      "Portofolio dummy ilustratif untuk menggambarkan website paket Digital Presence (mulai Rp1.750.000).",
+      "Konsep desain dengan data fiktif untuk paket Digital Presence (mulai Rp1.750.000).",
     accentColor: "#0B192C",
     mockupTheme: "company",
     desktopPreview: {
@@ -264,7 +264,7 @@ export const portfolioItems: PortfolioItem[] = [
     packagePriceLabel: "Mulai Rp3.500.000",
     categories: ["Website jasa profesional", "Website dengan halaman pengelola"],
     description:
-      "Contoh dummy website klinik kecantikan & kesehatan pada paket Business Website, dilengkapi halaman pengelola (Dashboard Admin) agar staf bisa memperbarui harga treatment dan promo sendiri.",
+      "Contoh website klinik kecantikan & kesehatan pada paket Business Website, dilengkapi halaman pengelola (Dashboard Admin) agar staf bisa memperbarui harga treatment dan promo sendiri.",
     usedFor:
       "Menampilkan daftar treatment, profil dokter, promo bulanan, dan formulir pertanyaan pasien dengan pengelolaan mandiri.",
     suitableFor:
@@ -280,7 +280,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Formulir inquiry, Google Analytics, dokumentasi, & pelatihan tim",
     ],
     disclaimer:
-      "Portofolio dummy ilustratif untuk menggambarkan website paket Business Website (mulai Rp3.500.000).",
+      "Konsep desain dengan data fiktif untuk paket Business Website (mulai Rp3.500.000).",
     accentColor: "#0D9488",
     mockupTheme: "clinic",
     desktopPreview: {
@@ -313,7 +313,7 @@ export const portfolioItems: PortfolioItem[] = [
     packagePriceLabel: "Mulai Rp6.500.000",
     categories: ["Website reservasi", "Website profil perusahaan"],
     description:
-      "Contoh dummy website hospitality & villa pada paket Digital Management dengan kalender ketersediaan unit, formulir pengajuan menginap, riwayat tamu, dan notifikasi admin.",
+      "Contoh website hospitality & villa pada paket Digital Management dengan kalender ketersediaan unit, formulir pengajuan menginap, riwayat tamu, dan notifikasi admin.",
     usedFor:
       "Menampilkan galeri unit villa, fasilitas unggulan, cek tanggal kosong, dan menerima pengajuan reservasi online.",
     suitableFor:
@@ -329,7 +329,7 @@ export const portfolioItems: PortfolioItem[] = [
       "Multi-admin, laporan operasional dasar, & perawatan teknis awal 3 bulan",
     ],
     disclaimer:
-      "Portofolio dummy ilustratif untuk paket Digital Management (mulai Rp6.500.000); pembayaran online bersifat opsional.",
+      "Konsep desain dengan data fiktif untuk paket Digital Management (mulai Rp6.500.000); pembayaran online bersifat opsional.",
     accentColor: "#0F766E",
     mockupTheme: "hospitality",
     desktopPreview: {

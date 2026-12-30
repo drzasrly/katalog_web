@@ -1,13 +1,14 @@
 import { jsPDF } from "jspdf";
 import { addonItems } from "@/data/addons";
 import { maintenancePlans } from "@/data/maintenance";
-import type { CalculatorInput, CalculatorResult } from "./calculator";
+import { recurringLabels, type CalculatorInput, type CalculatorResult } from "./calculator";
 import { formatIDR, formatIDRRange } from "./utils";
 
 export function downloadEstimatePdf(
   input: CalculatorInput,
   result: CalculatorResult
 ): void {
+  const costs = recurringLabels(result);
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 44;
@@ -80,7 +81,7 @@ export function downloadEstimatePdf(
         ? `${maintenancePlan.name} (${formatIDR(maintenancePlan.monthlyPrice)}/bln, ${result.maintenanceBillableMonthsYear1} bln ditagihkan thn 1)`
         : "Tanpa maintenance bulanan",
     ],
-    ["Estimasi Infrastruktur", `${formatIDR(result.monthlyInfraCost)}/bulan`],
+    ["Estimasi Infrastruktur", costs.infra],
   ];
 
   doc.setFontSize(10);
@@ -123,6 +124,11 @@ export function downloadEstimatePdf(
     }
   }
 
+  if (y + 330 > doc.internal.pageSize.getHeight()) {
+    doc.addPage();
+    y = margin;
+  }
+
   // Divider
   y += 14;
   doc.setDrawColor(203, 213, 225);
@@ -152,15 +158,15 @@ export function downloadEstimatePdf(
       `${formatIDRRange(result.initialCostMin, result.initialCostMax)}${result.domainIsQuotation ? " (+ domain)" : ""}`,
       true,
     ],
-    ["Biaya Bulanan Berulang (Maintenance + Infra)", `${formatIDR(result.monthlyRecurringCost)}/bulan`, false],
+    ["Biaya Bulanan Berulang (Maintenance + Infra)", costs.monthly, false],
     [
       "ESTIMASI TOTAL TAHUN PERTAMA",
-      `${formatIDRRange(result.firstYearCostMin, result.firstYearCostMax)}${result.domainIsQuotation ? " (+ domain)" : ""}${result.requiresInfraQuote ? " (belum termasuk biaya cloud; perlu dikonfirmasi)" : ""}`,
+      `${formatIDRRange(result.firstYearCostMin, result.firstYearCostMax)}${result.domainIsQuotation ? " (+ domain)" : ""}${result.requiresInfraQuote ? " (+ cloud)" : ""}`,
       true,
     ],
     [
       "Estimasi Perpanjangan Tahun Berikutnya",
-      `${formatIDR(result.nextYearRenewalCost)}/tahun${result.domainIsQuotation ? " (+ domain)" : ""}`,
+      costs.renewal,
       false,
     ],
   ];
@@ -185,7 +191,7 @@ export function downloadEstimatePdf(
   y += 16;
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(margin, y, pageWidth - margin * 2, 74, 6, 6, "FD");
+  doc.roundedRect(margin, y, pageWidth - margin * 2, 92, 6, 6, "FD");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);

@@ -179,6 +179,17 @@ export function calculateEstimate(input: CalculatorInput): CalculatorResult {
   };
 }
 
+export function recurringLabels(result: CalculatorResult) {
+  const pending = "Perlu dikonfirmasi";
+  return {
+    infra: result.requiresInfraQuote ? pending : `${formatIDR(result.monthlyInfraCost)}/bulan`,
+    monthly: result.requiresInfraQuote ? pending : `${formatIDR(result.monthlyRecurringCost)}/bulan`,
+    renewal: result.requiresInfraQuote || result.domainIsQuotation
+      ? pending
+      : `${formatIDR(result.nextYearRenewalCost)}/tahun`,
+  };
+}
+
 export function buildEstimateSummaryText(
   input: CalculatorInput,
   result: CalculatorResult
@@ -208,6 +219,7 @@ export function buildEstimateSummaryText(
         : `- ${a.name} (${formatIDR(a.price)})`
     );
 
+  const costs = recurringLabels(result);
   const lines = [
     "ESTIMASI BIAYA WEBSITE — ARDHI STUDIO",
     "========================================",
@@ -223,7 +235,7 @@ export function buildEstimateSummaryText(
           : formatIDR(result.domainSetupCost)
     }`,
     `Maintenance: ${maintenanceLabel}`,
-    `Estimasi infrastruktur: ${formatIDR(result.monthlyInfraCost)}/bln (${formatIDR(result.annualInfraCost)}/tahun)`,
+    `Estimasi infrastruktur: ${costs.infra}`,
   ];
 
   if (selectedAddonNames.length > 0) {
@@ -233,9 +245,9 @@ export function buildEstimateSummaryText(
   lines.push(
     "----------------------------------------",
     `Biaya Awal: ${formatIDRRange(result.initialCostMin, result.initialCostMax)}${result.domainIsQuotation ? " (+ biaya domain)" : ""}`,
-    `Biaya Bulanan Berulang: ${formatIDR(result.monthlyRecurringCost)}/bulan`,
+    `Biaya Bulanan Berulang: ${costs.monthly}`,
     `Total Estimasi Tahun Pertama: ${formatIDRRange(result.firstYearCostMin, result.firstYearCostMax)}${result.domainIsQuotation ? " (+ biaya domain)" : ""}${result.requiresInfraQuote ? " (belum termasuk biaya cloud; perlu dikonfirmasi)" : ""}`,
-    `Estimasi Perpanjangan Tahun Berikutnya: ${formatIDR(result.nextYearRenewalCost)}/tahun${result.domainIsQuotation ? " (+ perpanjangan domain)" : ""}`,
+    `Estimasi Perpanjangan Tahun Berikutnya: ${costs.renewal}`,
     "----------------------------------------",
     "Catatan: Hasil kalkulator bersifat estimasi indikatif dan bukan quotation resmi. Penawaran final dikonfirmasi secara tertulis setelah konsultasi kebutuhan."
   );

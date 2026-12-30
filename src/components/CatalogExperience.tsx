@@ -199,7 +199,7 @@ export function CatalogExperience() {
           <ContactSection consultation={consultation} />
         </main>
 
-        <Footer />
+        <Footer onSelectCategory={setActivePackageCategory} />
         <MobileBottomNav />
       </div>
     </MotionConfig>

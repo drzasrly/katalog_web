@@ -292,10 +292,11 @@ export function PricingCalculator({
               </div>
 
               {/* Add-on Checkboxes */}
-              <div className="pt-4 border-t border-line-light">
-                <p className="text-xs font-bold text-ink mb-3">
-                  Fitur tambahan opsional (fitur yang sudah ada di paket otomatis gratis):
-                </p>
+              <details className="pt-4 border-t border-line-light">
+                <summary className="cursor-pointer text-sm font-bold text-teal-700 mb-3">
+                  Fitur tambahan opsional ({input.selectedAddonIds.length} dipilih)
+                </summary>
+                <p className="mb-3 text-xs text-ink-muted">Fitur yang sudah termasuk paket tidak dikenakan biaya lagi.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {selectableAddons.map((addon) => {
                     const included = addon.includedInPackages.includes(
@@ -343,7 +344,7 @@ export function PricingCalculator({
                     );
                   })}
                 </div>
-              </div>
+              </details>
             </div>
 
             {/* Langkah 3 — Pilih alamat website */}
@@ -675,7 +676,7 @@ export function PricingCalculator({
                 <div className="flex justify-between text-slate-300">
                   <span>Perpanjangan tahun berikutnya</span>
                   <span className="font-mono text-white font-semibold">
-                    {result.domainIsQuotation
+                    {result.domainIsQuotation || result.requiresInfraQuote
                       ? "Perlu dikonfirmasi"
                       : `${formatIDR(result.nextYearRenewalCost)}/thn`}
                   </span>
